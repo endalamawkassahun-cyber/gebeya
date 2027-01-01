@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gebeya (ገበያ) — Local Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #00B53F;
+      --primary-dark: #009432;
+      --bg: #F4F6F8;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --radius: 12px;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    a, button { cursor: pointer; font-family: inherit; }
+
+    /* Header */
+    header {
+      background: var(--primary);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      background: #fff;
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-lang {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+    .btn-lang:hover { background: rgba(255,255,255,0.3); }
+    .btn-fav {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+    }
+    .btn-fav:hover { background: rgba(255,255,255,0.25); }
+    .badge {
+      background: #EF4444;
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .btn-sell {
+      background: #F59E0B;
+      color: #111827;
+    }
+    .btn-sell:hover { background: #D97706; color: #fff; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: #F9FAFB; }
+
+    /* Hero Search */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #008A2E 100%);
+      color: #fff;
+      padding: 28px 16px 36px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 1.75rem; margin-bottom: 16px; font-weight: 700; }
+    .search-bar {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+      flex-wrap: wrap;
+    }
+    .search-bar input, .search-bar select {
+      border: none;
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      outline: none;
+      font-family: inherit;
+    }
+    .search-bar input { flex: 1 1 240px; }
+    .search-bar select {
+      border-left: 1px solid var(--border);
+      background: #F9FAFB;
+      color: var(--text);
+      min-width: 150px;
+    }
+    .search-bar button {
+      background: var(--primary-dark);
+      color: #fff;
+      border: none;
+      padding: 14px 22px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Categories */
+    .categories {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      scrollbar-width: thin;
+    }
+    .cat-chip {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: 0.15s;
+    }
+    .cat-chip.active, .cat-chip:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .toolbar h2 { font-size: 1.2rem; }
+    .toolbar select {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+    }
+
+    /* Listings Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.09);
+    }
+    .card-img-wrap {
+      position: relative;
+      height: 175px;
+      background: #E5E7EB;
+      overflow: hidden;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .fav-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255,255,255,0.92);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .price {
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+    .meta {
+      margin-top: auto;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid #F3F4F6;
+    }
+    .verified {
+      display: inline-block;
+      background: #DCFCE7;
+      color: #166534;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-bottom: 2px;
+      width: fit-content;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .close-btn {
+      background: #F3F4F6;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+    }
+    .detail-img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      background: #E5E7EB;
+    }
+    .safety-box {
+      background: #FEF3C7;
+      border: 1px solid #FDE68A;
+      color: #92400E;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin: 14px 0;
+    }
+    .chat-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 12px;
+      background: #F9FAFB;
+    }
+    .chat-messages {
+      max-height: 150px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .msg {
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      max-width: 85%;
+    }
+    .msg.me { background: var(--primary); color: #fff; align-self: flex-end; }
+    .msg.seller { background: #E5E7EB; color: var(--text); align-self: flex-start; }
+    .chat-input { display: flex; gap: 8px; }
+    .chat-input input {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+    }
+
+    /* Form */
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .form-row { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.4rem; }
+    }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px;
+      background: #fff;
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav">
+      <div class="logo">
+        <span>ገ</span> <span style="background:none;color:#fff;padding:0;" data-i18n="brand">Gebeya</span>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-lang" id="langToggle">አማርኛ</button>
+        <button class="btn btn-fav" id="openFavsBtn">
+          ❤️ <span data-i18n="saved">Saved</span> <span class="badge" id="favCount">0</span>
+        </button>
+        <button class="btn btn-sell" id="openPostBtn" data-i18n="sell">+ SELL</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Search -->
+  <section class="hero">
+    <h1 data-i18n="heroTitle">Find anything in Ethiopia</h1>
+    <div class="search-bar">
+      <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="I am looking for..." />
+      <select id="cityFilter">
+        <option value="all" data-i18n="allCities">All Ethiopia</option>
+        <option value="Addis Ababa">Addis Ababa / አዲስ አበባ</option>
+        <option value="Adama">Adama / አዳማ</option>
+        <option value="Bahir Dar">Bahir Dar / ባህር ዳር</option>
+        <option value="Hawassa">Hawassa / ሀዋሳ</option>
+        <option value="Dire Dawa">Dire Dawa / ድሬዳዋ</option>
+        <option value="Mekelle">Mekelle / መቀሌ</option>
+      </select>
+      <button id="searchBtn" data-i18n="searchBtn">Search</button>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="categories" id="categoryBar"></div>
+
+    <div class="toolbar">
+      <h2 id="resultsTitle">Latest Ads</h2>
+      <select id="sortSelect">
+        <option value="newest" data-i18n="sortNewest">Sort: Newest</option>
+        <option value="low" data-i18n="sortLow">Price: Low to High</option>
+        <option value="high" data-i18n="sortHigh">Price: High to Low</option>
+      </select>
+    </div>
+
+    <div class="grid" id="listingsGrid"></div>
+  </main>
+
+  <footer>
+    <span data-i18n="footer">© 2027 Gebeya (ገበያ) — Local Marketplace Prototype</span>
+  </footer>
+
+  <!-- Listing Detail Modal -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="detailTitle"></h3>
+        <button class="close-btn" onclick="closeModal('detailModal')">&times;</button>
+      </div>
+      <img id="detailImg" class="detail-img" src="" alt="" />
+      <div class="price" id="detailPrice" style="font-size:1.4rem;margin-bottom:6px;"></div>
+      <p id="detailMeta" style="color:var(--muted);font-size:0.9rem;margin-bottom:10px;"></p>
+      <p id="detailDesc" style="margin-bottom:14px;"></p>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <button class="btn btn-primary" id="showPhoneBtn"></button>
+        <button class="btn btn-outline" id="detailFavBtn"></button>
+      </div>
+
+      <div class="safety-box" data-i18n="safetyTip">
+        ⚠️ Safety tip: Meet in a public place and inspect the item before paying. Do not send money in advance.
+      </div>
+
+      <div class="chat-box">
+        <strong style="font-size:0.9rem;display:block;margin-bottom:8px;" data-i18n="chatTitle">Chat with Seller</strong>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input">
+          <input type="text" id="chatInput" data-i18n-placeholder="chatPlaceholder" placeholder="Write a message..." />
+          <button class="btn btn-primary" id="sendChatBtn" data-i18n="sendBtn">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post Ad Modal -->
+  <div class="modal-backdrop" id="postModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 data-i18n="postAdTitle">Post a New Ad</h3>
+        <button class="close-btn" onclick="closeModal('postModal')">&times;</button>
+      </div>
+      <form id="postForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="lblTitleEn">Title (English)</label>
+            <input type="text" id="adTitleEn" required placeholder="e.g. iPhone 14 Pro" />
+          </div>
+          <div class="form-group">
+            <label data-i18n="lblTitleAm">Title (Amharic)</label>
+            <input type="text" id="adTitleAm" placeholder="ለምሳሌ፡ አይፎን 14 ፕሮ" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="lblPrice">Price (ETB)</label>
+            <input type="number" id="adPrice" required min="1" placeholder="5000" />
+          </div>
+          <div class="form-group">
+            <label data-i18n="lblCategory">Category</label>
+            <select id="adCategory">
+              <option value="vehicles">Vehicles / መኪናዎች</option>
+              <option value="phones">Phones / ስልኮች</option>
+              <option value="electronics">Electronics / ኤሌክትሮኒክስ</option>
+              <option value="property">Property / ቤት እና መሬት</option>
+              <option value="fashion">Fashion / አልባሳት</option>
+              <option value="furniture">Furniture / የቤት ዕቃዎች</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="lblCity">City</label>
+            <select id="adCity">
+              <option value="Addis Ababa">Addis Ababa</option>
+              <option value="Adama">Adama</option>
+              <option value="Bahir Dar">Bahir Dar</option>
+              <option value="Hawassa">Hawassa</option>
+              <option value="Dire Dawa">Dire Dawa</option>
+              <option value="Mekelle">Mekelle</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label data-i18n="lblPhone">Phone Number</label>
+            <input type="tel" id="adPhone" required placeholder="+251 91 234 5678" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblDesc">Description</label>
+          <textarea id="adDesc" rows="3" required placeholder="Condition, details..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:12px;" data-i18n="publishBtn">Publish Ad</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Favorites Modal -->
+  <div class="modal-backdrop" id="favsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 data-i18n="savedAdsTitle">Saved Ads</h3>
+        <button class="close-btn" onclick="closeModal('favsModal')">&times;</button>
+      </div>
+      <div id="favsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+  </div>
+
+  <script>
+    const i18n = {
+      en: {
+        brand: "Gebeya",
+        saved: "Saved",
+        sell: "+ SELL",
+        heroTitle: "Find anything in Ethiopia",
+        searchPlaceholder: "I am looking for...",
+        allCities: "All Ethiopia",
+        searchBtn: "Search",
+        latestAds: "Latest Ads",
+        sortNewest: "Sort: Newest",
+        sortLow: "Price: Low to High",
+        sortHigh: "Price: High to Low",
+        footer: "© 2027 Gebeya (ገበያ) — Local Marketplace Prototype",
+        showPhone: "📞 Show Phone Number",
+        saveAd: "🤍 Save Ad",
+        savedAd: "❤️ Saved",
+        verified: "Verified Seller",
+        safetyTip: "⚠️ Safety tip: Meet in a public place and inspect the item before paying. Do not send money in advance.",
+        chatTitle: "Chat with Seller",
+        chatPlaceholder: "Write a message...",
+        sendBtn: "Send",
+        postAdTitle: "Post a New Ad",
+        lblTitleEn: "Title (English)",
+        lblTitleAm: "Title (Amharic)",
+        lblPrice: "Price (ETB)",
+        lblCategory: "Category",
+        lblCity: "City",
+        lblPhone: "Phone Number",
+        lblDesc: "Description",
+        publishBtn: "Publish Ad",
+        savedAdsTitle: "Saved Ads",
+        noResults: "No listings found matching your search.",
+        noFavs: "You haven't saved any ads yet.",
+        toggleText: "አማርኛ",
+        etb: "ETB"
+      },
+      am: {
+        brand: "ገበያ",
+        saved: "የተቀመጡ",
+        sell: "+ ሽጥ",
+        heroTitle: "በኢትዮጵያ የሚፈልጉትን ሁሉ ያግኙ",
+        searchPlaceholder: "ምን ይፈልጋሉ?",
+        allCities: "መላው ኢትዮጵያ",
+        searchBtn: "ፈልግ",
+        latestAds: "የቅርብ ጊዜ ማስታወቂያዎች",
+        sortNewest: "ደርድር፡ አዲስ",
+        sortLow: "ዋጋ፡ ከዝቅተኛ ወደ ከፍተኛ",
+        sortHigh: "ዋጋ፡ ከከፍተኛ ወደ ዝቅተኛ",
+        footer: "© 2027 ገበያ (Gebeya) — የአካባቢ የገበያ መተግበሪያ",
+        showPhone: "📞 ስልክ ቁጥር አሳይ",
+        saveAd: "🤍 ማስታወቂያ አስቀምጥ",
+        savedAd: "❤️ ተቀምጧል",
+        verified: "የተረጋገጠ ሻጭ",
+        safetyTip: "⚠️ የደህንነት ምክር፡ በሕዝብ ቦታ ይገናኙ እና ከመክፈልዎ በፊት ዕቃውን ይመርምሩ። አስቀድመው ገንዘብ አይላኩ።",
+        chatTitle: "ከሻጩ ጋር ይነጋገሩ",
+        chatPlaceholder: "መልዕክት ይጻፉ...",
+        sendBtn: "ላክ",
+        postAdTitle: "አዲስ ማስታወቂያ ይለጥፉ",
+        lblTitleEn: "ርዕስ (እንግሊዝኛ)",
+        lblTitleAm: "ርዕስ (አማርኛ)",
+        lblPrice: "ዋጋ (ብር)",
+        lblCategory: "ምድብ",
+        lblCity: "ከተማ",
+        lblPhone: "ስልክ ቁጥር",
+        lblDesc: "ዝርዝር መግለጫ",
+        publishBtn: "ማስታወቂያ ልቀቅ",
+        savedAdsTitle: "የተቀመጡ ማስታወቂያዎች",
+        noResults: "ከፍለጋዎ ጋር የሚዛመድ ማስታወቂያ አልተገኘም።",
+        noFavs: "እስካሁን ምንም ማስታወቂያ አላስቀመጡም።",
+        toggleText: "English",
+        etb: "ብር"
+      }
+    };
+
+    const categories = [
+      { id: "all", en: "All", am: "ሁሉም", icon: "🏪" },
+      { id: "vehicles", en: "Vehicles", am: "መኪናዎች", icon: "🚗" },
+      { id: "phones", en: "Phones", am: "ስልኮች", icon: "📱" },
+      { id: "electronics", en: "Electronics", am: "ኤሌክትሮኒክስ", icon: "💻" },
+      { id: "property", en: "Property", am: "ቤት እና መሬት", icon: "🏠" },
+      { id: "fashion", en: "Fashion", am: "አልባሳት", icon: "👕" },
+      { id: "furniture", en: "Furniture", am: "የቤት ዕቃዎች", icon: "🛋️" }
+    ];
+
+    let listings = [
+      {
+        id: 1, category: "vehicles", price: 3200000, city: "Addis Ababa", phone: "+251 91 123 4567", verified: true, created: 10,
+        titleEn: "Toyota Corolla 2021 (Automatic)", titleAm: "ቶዮታ ኮሮላ 2021 (አውቶማቲክ)",
+        descEn: "Clean condition, low mileage, Bole area. Ready for inspection.", descAm: "ንጹህ የሆነ፣ ትንሽ የተነዳ፣ ቦሌ አካባቢ። ለመመልከት ዝግጁ ነው።",
+        img: "https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=600&q=70"
+      },
+      {
+        id: 2, category: "phones", price: 95000, city: "Addis Ababa", phone: "+251 92 345 6789", verified: true, created: 9,
+        titleEn: "iPhone 14 Pro 256GB", titleAm: "አይፎን 14 ፕሮ 256GB",
+        descEn: "Like new, battery health 94%, with original box and cable.", descAm: "እንደ አዲስ፣ ባትሪ 94%፣ ከኦሪጅናል ሳጥኑ እና ቻርጀሩ ጋር።",
+        img: "https://images.unsplash.com/photo-1678685888221-cda773a3dcdb?auto=format&fit=crop&w=600&q=70"
+      },
+      {
+        id: 3, category: "electronics", price: 68000, city: "Bahir Dar", phone: "+251 91 876 5432", verified: false, created: 8,
+        titleEn: "HP Spectre x360 Laptop (i7, 16GB)", titleAm: "ኤችፒ ስፔክትር ላፕቶፕ (i7, 16GB)",
+        descEn: "Fast 512GB SSD, touchscreen, great for work and design.", descAm: "ፈጣን 512GB SSD፣ ተች ስክሪን፣ ለሥራ እና ለዲዛይን ምርጥ።",
+        img: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=70"
+      },
+      {
+        id: 4, category: "property", price: 45000, city: "Addis Ababa", phone: "+251 93 111 2233", verified: true, created: 7,
+        titleEn: "2-Bedroom Apartment for Rent (Bole)", titleAm: "ባለ 2 መኝታ አፓርታማ ኪራይ (ቦሌ)",
+        descEn: "Modern apartment with elevator, parking, and backup water tank.", descAm: "ዘመናዊ አፓርታማ፣ ሊፍት፣ ፓርኪንግ እና የውሃ ታንከር ያለው።",
+        img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=70"
+      },
+      {
+        id: 5, category: "furniture", price: 38000, city: "Adama", phone: "+251 91 555 6677", verified: false, created: 6,
+        titleEn: "Modern L-Shape Sofa Set", titleAm: "ዘመናዊ L-ቅርጽ ሶፋ",
+        descEn: "Brand new fabric L-shape sofa, comfortable 6-seater.", descAm: "አዲስ የተሰራ ባለ 6 መቀመጫ ምቹ ሶፋ።",
+        img: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=70"
+      },
+      {
+        id: 6, category: "fashion", price: 4200, city: "Hawassa", phone: "+251 94 222 8899", verified: true, created: 5,
+        titleEn: "Handmade Ethiopian Habesha Kemis", titleAm: "የእጅ ሥራ የሀበሻ ቀሚስ",
+        descEn: "Traditional cotton dress with woven border, multiple sizes.", descAm: "ባህላዊ የጥጥ ቀሚስ በጥሩ ጥበብ የተሰራ።",
+        img: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=600&q=70"
+      }
+    ];
+
+    let currentLang = "en";
+    let activeCategory = "all";
+    let favorites = JSON.parse(localStorage.getItem("gebeya_favs") || "[]");
+    let chats = {};
+    let currentDetailId = null;
+
+    function t(key) { return i18n[currentLang][key] || key; }
+    function formatPrice(num) { return `${Number(num).toLocaleString()} ${t("etb")}`; }
+
+    function applyTranslations() {
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        el.placeholder = t(el.dataset.i18nPlaceholder);
+      });
+      document.getElementById("langToggle").textContent = t("toggleText");
+      document.getElementById("resultsTitle").textContent = t("latestAds");
+      renderCategories();
+      renderListings();
+      updateFavBadge();
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("categoryBar");
+      bar.innerHTML = categories.map(c => `
+        <button class="cat-chip ${activeCategory === c.id ? "active" : ""}" onclick="selectCategory('${c.id}')">
+          ${c.icon} ${currentLang === "en" ? c.en : c.am}
+        </button>
+      `).join("");
+    }
+
+    function selectCategory(id) {
+      activeCategory = id;
+      renderCategories();
+      renderListings();
+    }
+
+    function getFilteredListings() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const city = document.getElementById("cityFilter").value;
+      const sort = document.getElementById("sortSelect").value;
+
+      let res = listings.filter(item => {
+        const matchCat = activeCategory === "all" || item.category === activeCategory;
+        const matchCity = city === "all" || item.city === city;
+        const matchQ = !q || item.titleEn.toLowerCase().includes(q) || item.titleAm.includes(q) || item.descEn.toLowerCase().includes(q);
+        return matchCat && matchCity && matchQ;
+      });
+
+      if (sort === "low") res.sort((a, b) => a.price - b.price);
+      else if (sort === "high") res.sort((a, b) => b.price - a.price);
+      else res.sort((a, b) => b.created - a.created);
+
+      return res;
+    }
+
+    function renderListings() {
+      const grid = document.getElementById("listingsGrid");
+      const items = getFilteredListings();
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="empty">${t("noResults")}</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => {
+        const isFav = favorites.includes(item.id);
+        const title = currentLang === "en" ? item.titleEn : (item.titleAm || item.titleEn);
+        return `
+          <article class="card" onclick="openDetail(${item.id})">
+            <div class="card-img-wrap">
+              <img src="${item.img}" alt="${title}" loading="lazy" />
+              <button class="fav-btn" onclick="toggleFav(event, ${item.id})">${isFav ? "❤️" : "🤍"}</button>
+            </div>
+            <div class="card-body">
+              ${item.verified ? `<span class="verified">✔ ${t("verified")}</span>` : ""}
+              <div class="price">${formatPrice(item.price)}</div>
+              <div class="title">${title}</div>
+              <div class="meta">
+                <span>📍 ${item.city}</span>
+                <span>${categories.find(c => c.id === item.category)?.[currentLang] || ""}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function toggleFav(e, id) {
+      if (e) e.stopPropagation();
+      if (favorites.includes(id)) favorites = favorites.filter(f => f !== id);
+      else favorites.push(id);
+      localStorage.setItem("gebeya_favs", JSON.stringify(favorites));
+      updateFavBadge();
+      renderListings();
+      if (currentDetailId === id) {
+        document.getElementById("detailFavBtn").textContent = favorites.includes(id) ? t("savedAd") : t("saveAd");
+      }
+    }
+
+    function updateFavBadge() {
+      document.getElementById("favCount").textContent = favorites.length;
+    }
+
+    function openDetail(id) {
+      const item = listings.find(l => l.id === id);
+      if (!item) return;
+      currentDetailId = id;
+      document.getElementById("detailTitle").textContent = currentLang === "en" ? item.titleEn : (item.titleAm || item.titleEn);
+      document.getElementById("detailImg").src = item.img;
+      document.getElementById("detailPrice").textContent = formatPrice(item.price);
+      document.getElementById("detailMeta").textContent = `📍 ${item.city}`;
+      document.getElementById("detailDesc").textContent = currentLang === "en" ? item.descEn : (item.descAm || item.descEn);
+
+      const phoneBtn = document.getElementById("showPhoneBtn");
+      phoneBtn.textContent = t("showPhone");
+      phoneBtn.onclick = () => { phoneBtn.textContent = "📞 " + item.phone; };
+
+      const favBtn = document.getElementById("detailFavBtn");
+      favBtn.textContent = favorites.includes(id) ? t("savedAd") : t("saveAd");
+      favBtn.onclick = () => toggleFav(null, id);
+
+      renderChat(id);
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function renderChat(id) {
+      const box = document.getElementById("chatMessages");
+      const list = chats[id] || [];
+      box.innerHTML = list.map(m => `<div class="msg ${m.who}">${m.text}</div>`).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    // Event Listeners
+    document.getElementById("langToggle").onclick = () => {
+      currentLang = currentLang === "en" ? "am" : "en";
+      applyTranslations();
+    };
+    document.getElementById("searchInput").oninput = renderListings;
+    document.getElementById("searchBtn").onclick = renderListings;
+    document.getElementById("cityFilter").onchange = renderListings;
+    document.getElementById("sortSelect").onchange = renderListings;
+
+    document.getElementById("openPostBtn").onclick = () => {
+      document.getElementById("postModal").classList.add("open");
+    };
+
+    document.getElementById("openFavsBtn").onclick = () => {
+      const listEl = document.getElementById("favsList");
+      const favItems = listings.filter(l => favorites.includes(l.id));
+      if (!favItems.length) {
+        listEl.innerHTML = `<p style="color:var(--muted);text-align:center;padding:16px;">${t("noFavs")}</p>`;
+      } else {
+        listEl.innerHTML = favItems.map(item => `
+          <div style="display:flex;align-items:center;gap:10px;border:1px solid var(--border);padding:8px;border-radius:8px;cursor:pointer;" onclick="closeModal('favsModal');openDetail(${item.id})">
+            <img src="${item.img}" style="width:56px;height:56px;object-fit:cover;border-radius:6px;" />
+            <div style="flex:1;">
+              <div style="font-weight:600;font-size:0.9rem;">${currentLang === "en" ? item.titleEn : (item.titleAm || item.titleEn)}</div>
+              <div class="price" style="font-size:0.88rem;">${formatPrice(item.price)}</div>
+            </div>
+            <button class="btn btn-outline" onclick="toggleFav(event, ${item.id});document.getElementById('openFavsBtn').click();">✕</button>
+          </div>
+        `).join("");
+      }
+      document.getElementById("favsModal").classList.add("open");
+    };
+
+    document.getElementById("sendChatBtn").onclick = () => {
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text || !currentDetailId) return;
+      if (!chats[currentDetailId]) chats[currentDetailId] = [];
+      chats[currentDetailId].push({ who: "me", text });
+      input.value = "";
+      renderChat(currentDetailId);
+      setTimeout(() => {
+        chats[currentDetailId].push({
+          who: "seller",
+          text: currentLang === "en" ? "Thanks for reaching out! Yes, it's still available." : "ስለጠየቁ እናመሰግናለን! አዎ፣ እቃው አለ።"
+        });
+        renderChat(currentDetailId);
+      }, 600);
+    };
+
+    document.getElementById("postForm").onsubmit = (e) => {
+      e.preventDefault();
+      const titleEn = document.getElementById("adTitleEn").value.trim();
+      const titleAm = document.getElementById("adTitleAm").value.trim() || titleEn;
+      const price = Number(document.getElementById("adPrice").value);
+      const category = document.getElementById("adCategory").value;
+      const city = document.getElementById("adCity").value;
+      const phone = document.getElementById("adPhone").value.trim();
+      const desc = document.getElementById("adDesc").value.trim();
+
+      listings.unshift({
+        id: Date.now(),
+        category,
+        price,
+        city,
+        phone,
+        verified: false,
+        created: Date.now(),
+        titleEn,
+        titleAm,
+        descEn: desc,
+        descAm: desc,
+        img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=70"
+      });
+
+      e.target.reset();
+      closeModal("postModal");
+      activeCategory = "all";
+      renderCategories();
+      renderListings();
+    };
+
+    // Init
+    applyTranslations();
+  </script>
+</body>
+</html>
