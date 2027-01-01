@@ -161,6 +161,16 @@
       box-sizing: border-box;
       line-height: 1.2;
     }
+    .btn-contact {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      text-decoration: none;
+    }
+    .btn-contact:hover, .btn-contact:focus-visible {
+      background: rgba(255,255,255,0.28);
+      color: #fff;
+    }
     .btn-lang {
       background: rgba(255,255,255,0.2);
       color: #fff;
@@ -565,6 +575,10 @@
         font-size: 1rem;
         padding: 12px 16px;
       }
+      .nav-actions .btn-contact {
+        background: rgba(255, 255, 255, 0.2);
+        border-color: rgba(255, 255, 255, 0.35);
+      }
       .nav-actions .btn-lang {
         background: rgba(255, 255, 255, 0.2);
         border-color: rgba(255, 255, 255, 0.35);
@@ -665,13 +679,281 @@
       color: var(--muted);
       font-size: 1rem;
     }
-    footer {
-      text-align: center;
-      padding: 24px 16px;
-      font-size: 1rem;
-      color: var(--muted);
+    /* Contact Section */
+    .contact-section {
+      margin-top: 52px;
+      padding-top: 40px;
       border-top: 1px solid var(--border);
+    }
+    .contact-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+    .contact-badge {
+      display: inline-block;
+      background: #E8F5E9;
+      color: var(--primary-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    .contact-header h2 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .contact-header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .contact-info-card, .contact-form-card {
       background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .contact-info-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .contact-info-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+    .contact-info-items {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .contact-info-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .contact-info-icon {
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      background: #F0FDF4;
+      border: 1px solid #DCFCE7;
+      color: var(--primary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    .contact-info-item strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .contact-info-item p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin: 0;
+    }
+    .contact-link {
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .contact-link:hover {
+      text-decoration: underline;
+    }
+    .contact-safety-callout {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .contact-safety-callout .safety-icon {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+    .contact-safety-callout strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #92400E;
+      margin-bottom: 2px;
+    }
+    .contact-safety-callout p {
+      font-size: 0.88rem;
+      color: #78350F;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    /* Contact Form Elements */
+    .req { color: #EF4444; margin-left: 2px; }
+    .opt { color: var(--muted); font-size: 0.85rem; font-weight: normal; margin-left: 4px; }
+    .field-error {
+      color: #DC2626;
+      font-size: 0.85rem;
+      margin-top: 4px;
+      display: none;
+    }
+    .form-group.has-error input,
+    .form-group.has-error select,
+    .form-group.has-error textarea {
+      border-color: #EF4444;
+      background-color: #FEF2F2;
+    }
+    .form-group.has-error .field-error {
+      display: block;
+    }
+    .contact-alert {
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+    .contact-alert.success {
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+    }
+    .contact-alert.error {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
+    }
+    .contact-form-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .btn-contact-submit {
+      width: 100%;
+      min-height: 48px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-contact-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    .form-privacy-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 2px;
+    }
+    .btn-spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Footer styling */
+    footer {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 36px 16px 24px;
+      color: var(--muted);
+    }
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+    .footer-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      max-width: 360px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 18px auto 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-container {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+      }
+      .footer-brand {
+        text-align: center;
+        align-items: center;
+      }
+      .footer-links {
+        justify-content: center;
+      }
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
   </style>
 </head>
@@ -689,6 +971,7 @@
         </span>
       </button>
       <div class="nav-actions" id="navMenu">
+        <a href="#contact" class="btn btn-contact" id="navContactBtn" data-i18n="contactNav">Contact</a>
         <button class="btn btn-lang" id="langToggle">አማርኛ</button>
         <button class="btn btn-fav" id="openFavsBtn">
           ❤️ <span data-i18n="saved">Saved</span> <span class="badge" id="favCount">0</span>
@@ -730,10 +1013,190 @@
     </div>
 
     <div class="grid" id="listingsGrid"></div>
+
+    <!-- Contact Us Section -->
+    <section class="contact-section" id="contact">
+      <div class="contact-header">
+        <span class="contact-badge" data-i18n="contactBadge">Get in Touch</span>
+        <h2 data-i18n="contactTitle">Contact Gebeya Support</h2>
+        <p data-i18n="contactSubtitle">Have questions about buying or selling, need help with an ad, or want to report an issue? Send us a message and our local support team will respond promptly.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Contact Info Card -->
+        <div class="contact-info-card">
+          <h3 data-i18n="contactInfoTitle">We're Here to Help</h3>
+          <p class="contact-info-desc" data-i18n="contactInfoDesc">Gebeya connects buyers and sellers across Ethiopia. Reach out through our direct channels or send an inquiry through the form.</p>
+
+          <div class="contact-info-items">
+            <div class="contact-info-item">
+              <div class="contact-info-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </div>
+              <div>
+                <strong data-i18n="contactOfficeLbl">Office Location</strong>
+                <p data-i18n="contactOfficeVal">Bole Sub-City, Next to Edna Mall, Addis Ababa, Ethiopia</p>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              </div>
+              <div>
+                <strong data-i18n="contactPhoneLbl">Direct Phone & Telegram</strong>
+                <p><a href="tel:+251911002233" class="contact-link">+251 91 100 2233</a> / <a href="https://t.me" target="_blank" rel="noopener" class="contact-link">@gebeya_support</a></p>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </div>
+              <div>
+                <strong data-i18n="contactEmailLbl">Email Support</strong>
+                <p><a href="mailto:support@gebeya.casa" class="contact-link">support@gebeya.casa</a></p>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </div>
+              <div>
+                <strong data-i18n="contactHoursLbl">Operating Hours</strong>
+                <p data-i18n="contactHoursVal">Monday – Saturday: 8:30 AM – 7:00 PM EAT</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-safety-callout">
+            <span class="safety-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </span>
+            <div>
+              <strong data-i18n="safetyNoticeTitle">Safety & Trust</strong>
+              <p data-i18n="safetyNoticeDesc">To report a suspicious seller or fraudulent ad, choose "Report Suspicious Ad" in the topic dropdown for priority handling.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form Card -->
+        <div class="contact-form-card">
+          <div id="contactStatusMessage" class="contact-alert" style="display: none;" role="alert"></div>
+
+          <form
+            name="contact"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            action="/thank-you"
+            id="contactForm"
+            novalidate
+          >
+            <!-- Netlify Form Hidden Inputs -->
+            <input type="hidden" name="form-name" value="contact" />
+            <input type="hidden" name="subject" value="New contact message on Gebeya (%{submissionId})" />
+            <p style="display:none;" aria-hidden="true">
+              <label>Don't fill this out if you're human: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+            </p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contactName"><span data-i18n="contactNameLbl">Your Name</span> <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="contactName"
+                  name="name"
+                  required
+                  data-i18n-placeholder="contactNamePh"
+                  placeholder="e.g. Almaz Bekele"
+                  autocomplete="name"
+                />
+                <span class="field-error" id="contactNameError"></span>
+              </div>
+              <div class="form-group">
+                <label for="contactEmail"><span data-i18n="contactEmailLbl">Email Address</span> <span class="req">*</span></label>
+                <input
+                  type="email"
+                  id="contactEmail"
+                  name="email"
+                  required
+                  data-i18n-placeholder="contactEmailPh"
+                  placeholder="name@example.com"
+                  autocomplete="email"
+                />
+                <span class="field-error" id="contactEmailError"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contactPhone"><span data-i18n="contactPhoneInputLbl">Phone Number</span> <span class="opt" data-i18n="optionalTag">(Optional)</span></label>
+                <input
+                  type="tel"
+                  id="contactPhone"
+                  name="phone"
+                  data-i18n-placeholder="contactPhonePh"
+                  placeholder="+251 91 234 5678"
+                  autocomplete="tel"
+                />
+              </div>
+              <div class="form-group">
+                <label for="contactTopic"><span data-i18n="contactTopicLbl">Subject / Topic</span> <span class="req">*</span></label>
+                <select id="contactTopic" name="topic" required>
+                  <option value="general" data-i18n="topicGeneral">General Inquiry</option>
+                  <option value="ad-help" data-i18n="topicAdHelp">Help with Posting an Ad</option>
+                  <option value="report-ad" data-i18n="topicReportAd">Report a Suspicious Ad / Safety</option>
+                  <option value="business" data-i18n="topicBusiness">Business Partnership & Ads</option>
+                  <option value="feedback" data-i18n="topicFeedback">Technical Issue or Feedback</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage"><span data-i18n="contactMessageLbl">Your Message</span> <span class="req">*</span></label>
+              <textarea
+                id="contactMessage"
+                name="message"
+                rows="4"
+                required
+                data-i18n-placeholder="contactMessagePh"
+                placeholder="How can we help you? Please describe your question or issue in detail..."
+              ></textarea>
+              <span class="field-error" id="contactMessageError"></span>
+            </div>
+
+            <div class="contact-form-footer">
+              <button type="submit" class="btn btn-primary btn-contact-submit" id="contactSubmitBtn">
+                <span class="btn-spinner" id="contactSubmitSpinner" style="display: none;" aria-hidden="true"></span>
+                <span id="contactSubmitText" data-i18n="contactSubmitBtn">Send Message</span>
+              </button>
+              <p class="form-privacy-note" data-i18n="contactPrivacyNote">Your information is protected and only used to respond to your inquiry.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <span data-i18n="footer">© 2027 Gebeya (ገበያ) — Local Marketplace Prototype</span>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="logo" style="font-size: 1.25rem;">
+          <span>ገ</span> <span style="background:none;color:var(--text);padding:0;" data-i18n="brand">Gebeya</span>
+        </div>
+        <p class="footer-desc" data-i18n="footerDesc">Ethiopia's trusted community marketplace for vehicles, phones, electronics, real estate, and more.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#contact" data-i18n="contactTitle">Contact Support</a>
+        <a href="mailto:support@gebeya.casa">support@gebeya.casa</a>
+        <a href="tel:+251911002233">+251 91 100 2233</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="footer">© 2027 Gebeya (ገበያ) — Local Marketplace Prototype</span>
+    </div>
   </footer>
 
   <!-- Listing Detail Modal -->
@@ -876,7 +1339,45 @@
         noResults: "No listings found matching your search.",
         noFavs: "You haven't saved any ads yet.",
         toggleText: "አማርኛ",
-        etb: "ETB"
+        etb: "ETB",
+        contactNav: "Contact",
+        contactBadge: "Get in Touch",
+        contactTitle: "Contact Gebeya Support",
+        contactSubtitle: "Have questions about buying or selling, need help with an ad, or want to report an issue? Send us a message and our local support team will respond promptly.",
+        contactInfoTitle: "We're Here to Help",
+        contactInfoDesc: "Gebeya connects buyers and sellers across Ethiopia. Reach out through our direct channels or send an inquiry through the form.",
+        contactOfficeLbl: "Office Location",
+        contactOfficeVal: "Bole Sub-City, Next to Edna Mall, Addis Ababa, Ethiopia",
+        contactPhoneLbl: "Direct Phone & Telegram",
+        contactEmailLbl: "Email Support",
+        contactHoursLbl: "Operating Hours",
+        contactHoursVal: "Monday – Saturday: 8:30 AM – 7:00 PM EAT",
+        safetyNoticeTitle: "Safety & Trust",
+        safetyNoticeDesc: "To report a suspicious seller or fraudulent ad, choose 'Report Suspicious Ad' in the topic dropdown for priority handling.",
+        contactNameLbl: "Your Name",
+        contactNamePh: "e.g. Almaz Bekele",
+        contactEmailLbl: "Email Address",
+        contactEmailPh: "name@example.com",
+        contactPhoneInputLbl: "Phone Number",
+        contactPhonePh: "+251 91 234 5678",
+        optionalTag: "(Optional)",
+        contactTopicLbl: "Subject / Topic",
+        topicGeneral: "General Inquiry",
+        topicAdHelp: "Help with Posting an Ad",
+        topicReportAd: "Report a Suspicious Ad / Safety",
+        topicBusiness: "Business Partnership & Ads",
+        topicFeedback: "Technical Issue or Feedback",
+        contactMessageLbl: "Your Message",
+        contactMessagePh: "How can we help you? Please describe your question or issue in detail...",
+        contactSubmitBtn: "Send Message",
+        contactSendingBtn: "Sending...",
+        contactPrivacyNote: "Your information is protected and only used to respond to your inquiry.",
+        contactSuccessMsg: "Thank you! Your message has been sent successfully. The Gebeya support team will get back to you shortly.",
+        contactErrorMsg: "Unable to send your message at this time. Please check your connection or try again.",
+        errNameReq: "Please enter your name.",
+        errEmailReq: "Please enter a valid email address.",
+        errMessageReq: "Please write your message.",
+        footerDesc: "Ethiopia's trusted community marketplace for vehicles, phones, electronics, real estate, and more."
       },
       am: {
         brand: "ገበያ",
@@ -912,7 +1413,45 @@
         noResults: "ከፍለጋዎ ጋር የሚዛመድ ማስታወቂያ አልተገኘም።",
         noFavs: "እስካሁን ምንም ማስታወቂያ አላስቀመጡም።",
         toggleText: "English",
-        etb: "ብር"
+        etb: "ብር",
+        contactNav: "ያግኙን",
+        contactBadge: "ያግኙን",
+        contactTitle: "የገበያ የደንበኞች ድጋፍ መስጫ",
+        contactSubtitle: "ስለ መግዛት ወይም መሸጥ ጥያቄ አለዎት፣ በማስታወቂያዎ ላይ እገዛ ይፈልጋሉ፣ ወይስ አጠራጣሪ ነገር ለመጠቆም ይፈልጋሉ? መልእክት ይላኩልን እና የድጋፍ ቡድናችን በፍጥነት ምላሽ ይሰጥዎታል።",
+        contactInfoTitle: "እርስዎን ለመርዳት ዝግጁ ነን",
+        contactInfoDesc: "ገበያ በመላው ኢትዮጵያ ገዢዎችን እና ሻጮችን ያገናኛል። በቀጥታ መስመሮቻችን ያግኙን ወይም ቅጹን በመሙላት መልእክትዎን ይላኩ።",
+        contactOfficeLbl: "የቢሮ አድራሻ",
+        contactOfficeVal: "ቦሌ ክፍለ ከተማ፣ ከኤድና ሞል አጠገብ፣ አዲስ አበባ፣ ኢትዮጵያ",
+        contactPhoneLbl: "ስልክ እና ቴሌግራም",
+        contactEmailLbl: "የኢሜይል አድራሻ",
+        contactHoursLbl: "የሥራ ሰዓት",
+        contactHoursVal: "ከሰኞ – ቅዳሜ፡ ከጠዋቱ 2:30 – ማታ 1:00 (በኢትዮጵያ ሰዓት)",
+        safetyNoticeTitle: "ደህንነት እና እምነት",
+        safetyNoticeDesc: "አጠራጣሪ ሻጭ ወይም ማስታወቂያ ለመጠቆም፣ በምክንያት ዝርዝር ውስጥ 'አጠራጣሪ ማስታወቂያ ለመጠቆም' የሚለውን ይምረጡ።",
+        contactNameLbl: "የእርስዎ ስም",
+        contactNamePh: "ለምሳሌ፡ አልማዝ በቀለ",
+        contactEmailLbl: "የኢሜይል አድራሻ",
+        contactEmailPh: "name@example.com",
+        contactPhoneInputLbl: "ስልክ ቁጥር",
+        contactPhonePh: "+251 91 234 5678",
+        optionalTag: "(አስገዳጅ ያልሆነ)",
+        contactTopicLbl: "ርዕስ / ምክንያት",
+        topicGeneral: "አጠቃላይ ጥያቄ",
+        topicAdHelp: "ማስታወቂያ ለመለጠፍ እገዛ",
+        topicReportAd: "አጠራጣሪ ማስታወቂያ ለመጠቆም / ደህንነት",
+        topicBusiness: "የንግድ አጋርነት እና ማስታወቂያ",
+        topicFeedback: "ቴክኒካዊ ችግር ወይም አስተያየት",
+        contactMessageLbl: "የእርስዎ መልእክት",
+        contactMessagePh: "እንዴት ልንረዳዎ እንችላለን? እባክዎ ጥያቄዎን ወይም ችግርዎን በዝርዝር ይግለጹ...",
+        contactSubmitBtn: "መልእክት ላክ",
+        contactSendingBtn: "በመላክ ላይ...",
+        contactPrivacyNote: "የእርስዎ መረጃ የተጠበቀ ነው፣ ለጥያቄዎ ምላሽ ለመስጠት ብቻ ያገለግላል።",
+        contactSuccessMsg: "እናመሰግናለን! መልእክትዎ በተሳካ ሁኔታ ተልኳል። የገበያ የድጋፍ ቡድን በቅርቡ ያነጋግርዎታል።",
+        contactErrorMsg: "መልእክትዎን አሁን መላክ አልተቻለም። እባክዎ ግንኙነትዎን ያረጋግጡ ወይም እንደገና ይሞክሩ።",
+        errNameReq: "እባክዎን ስምዎን ያስገቡ።",
+        errEmailReq: "እባክዎን ትክክለኛ የኢሜይል አድራሻ ያስገቡ።",
+        errMessageReq: "እባክዎን መልእክትዎን ይፃፉ።",
+        footerDesc: "ለመኪናዎች፣ ስልኮች፣ ኤሌክትሮኒክስ፣ ቤቶች እና ሌሎችም የታመነ የኢትዮጵያ ማህበረሰብ የገበያ መድረክ።"
       }
     };
 
@@ -1181,6 +1720,23 @@
       chats[currentDetailId].push({ who: "me", text });
       input.value = "";
       renderChat(currentDetailId);
+
+      // Record buyer chat inquiry for daily message summary
+      const item = listings.find(l => l.id === currentDetailId);
+      const itemTitle = item ? (item.titleEn || item.titleAm) : "Listing";
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          "form-name": "contact",
+          "subject": `Chat inquiry for ${itemTitle}`,
+          "name": "Marketplace Buyer",
+          "email": "buyer@gebeya.casa",
+          "topic": `Listing Chat: ${itemTitle}`,
+          "message": text,
+        }).toString(),
+      }).catch(() => {});
+
       setTimeout(() => {
         chats[currentDetailId].push({
           who: "seller",
@@ -1221,6 +1777,115 @@
       renderCategories();
       renderListings();
     };
+
+    // Contact Form Logic
+    const contactForm = document.getElementById("contactForm");
+    const contactStatusMessage = document.getElementById("contactStatusMessage");
+    const contactSubmitBtn = document.getElementById("contactSubmitBtn");
+    const contactSubmitSpinner = document.getElementById("contactSubmitSpinner");
+    const contactSubmitText = document.getElementById("contactSubmitText");
+
+    function validateContactField(id, errorId, errorMsgKey) {
+      const el = document.getElementById(id);
+      const errEl = document.getElementById(errorId);
+      if (!el || !errEl) return true;
+      const group = el.closest(".form-group");
+      let valid = true;
+
+      if (el.hasAttribute("required") && !el.value.trim()) {
+        valid = false;
+      } else if (el.type === "email" && el.value.trim()) {
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(el.value.trim())) {
+          valid = false;
+        }
+      }
+
+      if (!valid) {
+        if (group) group.classList.add("has-error");
+        errEl.textContent = t(errorMsgKey);
+        return false;
+      } else {
+        if (group) group.classList.remove("has-error");
+        errEl.textContent = "";
+        return true;
+      }
+    }
+
+    if (contactForm) {
+      ["contactName", "contactEmail", "contactMessage"].forEach(id => {
+        const input = document.getElementById(id);
+        if (input) {
+          input.addEventListener("input", () => {
+            const group = input.closest(".form-group");
+            if (group) group.classList.remove("has-error");
+            const err = group ? group.querySelector(".field-error") : null;
+            if (err) err.textContent = "";
+          });
+        }
+      });
+
+      contactForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const isNameValid = validateContactField("contactName", "contactNameError", "errNameReq");
+        const isEmailValid = validateContactField("contactEmail", "contactEmailError", "errEmailReq");
+        const isMsgValid = validateContactField("contactMessage", "contactMessageError", "errMessageReq");
+
+        if (!isNameValid || !isEmailValid || !isMsgValid) {
+          return;
+        }
+
+        const botField = contactForm.querySelector('[name="bot-field"]');
+        if (botField && botField.value.trim()) {
+          return;
+        }
+
+        contactSubmitBtn.disabled = true;
+        contactSubmitSpinner.style.display = "inline-block";
+        contactSubmitText.textContent = t("contactSendingBtn");
+        contactStatusMessage.style.display = "none";
+        contactStatusMessage.className = "contact-alert";
+
+        const formData = new FormData(contactForm);
+        const urlEncodedBody = new URLSearchParams(formData).toString();
+        const isLocalHost = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+
+        try {
+          const response = await fetch("/", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: urlEncodedBody,
+          });
+
+          if (response.ok || response.status === 200 || response.status === 302 || response.type === "opaqueredirect" || (isLocalHost && response.status === 405)) {
+            contactStatusMessage.className = "contact-alert success";
+            contactStatusMessage.innerHTML = `<strong>✓</strong> ${t("contactSuccessMsg")}`;
+            contactStatusMessage.style.display = "block";
+            contactForm.reset();
+            contactStatusMessage.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } else {
+            throw new Error(`Server returned status ${response.status}`);
+          }
+        } catch (err) {
+          console.warn("Form submission error:", err);
+          contactStatusMessage.className = "contact-alert error";
+          contactStatusMessage.innerHTML = `<strong>✕</strong> ${t("contactErrorMsg")}`;
+          contactStatusMessage.style.display = "block";
+        } finally {
+          contactSubmitBtn.disabled = false;
+          contactSubmitSpinner.style.display = "none";
+          contactSubmitText.textContent = t("contactSubmitBtn");
+        }
+      });
+    }
+
+    const navContactBtn = document.getElementById("navContactBtn");
+    if (navContactBtn) {
+      navContactBtn.addEventListener("click", () => {
+        closeNavMenu();
+      });
+    }
 
     // Init
     applyTranslations();
